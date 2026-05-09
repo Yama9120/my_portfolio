@@ -45,46 +45,20 @@ export const projects: Project[] = [
     },
     {
         id: 3,
-        title: "ポスター・ノベルティ等",
-        description: "アルバイト先のノベルティやセミナーのポスター",
+        title: "祭情報一括閲覧サービス",
+        description: "大学祭など弊学の祭り情報を一括で閲覧できるサービス",
         detailedDescription: [
-            "不定期でデザイン関連の業務を行っています。",
-            "主に使用しているツールはIllustrator、Photoshop、Clip Studio Paintです。ここでのスキルは、開発の際のデザインの部分にも活かされています。",
-            "ヒアリングと制作を繰り返し、理想の形を作りあげられるように努力しています。",
+            "大学祭など弊学の祭り情報を一括で閲覧できるサービスです。",
+            "祭りの出店情報やイベント情報をまとめて表示することで、ユーザーが気になる情報を見つけやすくなっています。",
+            "また、広大なキャンパス内のどこでどのイベントが行われているかを地図上に表示する機能もあり、ユーザーが効率的に祭りを楽しむことができるようになっています。",
+            "次回以降の祭りでは、AIチャットボットによるイベントのおすすめ機能や、デジタルスタンプラリー機能などの追加を検討しています。",
+            "※期間限定で公開しているサービスのため、現在はアクセスできません。",
         ].join('\n'),
-        imageUrl: "images/projects/tgif_items.jpg",
-        technologies: ["Illustrator", "Photoshop", "Clip Studio Paint", "Blender"],
+        imageUrl: "images/projects/matsuri_top.png",
+        technologies: ["Next.js", "TypeScript", "Figma", "Maplibre"],
     },
     {
         id: 4,
-        title: "ポートフォリオサイト",
-        description: "Next.js、TypeScript、MUIを使用して作成した現在表示されているポートフォリオサイト",
-        detailedDescription: [
-            "現在表示されているこのポートフォリオサイトです。",
-            "Figmaでデザインの大枠を決め、Next.js、TypeScript、MUIを使用して実装しました。",
-            "Githubでmainブランチにpushされた際に自動でデプロイを行うように設定しています。",
-            "また、このサイトでは、今までの開発の知識を活かし、効率的な開発を心がけております。具体的には、技術スタックやプロジェクトの詳細を表示するためのコンポーネントを作成し、再利用することで、効率的にコンテンツを追加できるようにしています。"
-        ].join('\n'),
-        imageUrl: "images/projects/portfolio_site.jpg",
-        technologies: ["Figma", "Next.js", "TypeScript", "Mui"],
-        serviceUrl: "https://my-portfolio-weld-delta-74.vercel.app/"
-    },
-    {
-        id: 5,
-        title: "Chill Garden (開発中)",
-        description: "PythonのPyxelを使用して作成したパズル&箱庭ゲーム",
-        detailedDescription: [
-            "PythonのPyxelを使用して作成したパズル&箱庭ゲームです。",
-            "プレイヤーは、パズルゲーム・釣りを行い、植物や魚を育て、育てたものや入手したアイテムを箱庭を自由に作ることができます。",
-            "このゲームを作成することで、Pythonの基本的な文法や、Pyxelの使い方を学びました。",
-            "現在制作途中ですが、完成した際には、販売サイトに登録したい、という気持ちを持って開発しています。"
-        ].join('\n'),
-        imageUrl: "images/projects/chill_title.png",
-        technologies: ["Python", "Pyxel", "Clip Studio Paint"],
-        serviceUrl: "https://yama9120.github.io/pixel_puzzle/"
-    },
-    {
-        id: 6,
         title: "Youtubeチャット拡張機能",
         description: "Youtubeのチャット欄を好みの位置に表示するChrome拡張機能",
         detailedDescription: [
@@ -96,5 +70,71 @@ export const projects: Project[] = [
         imageUrl: "images/projects/youtube_chat.jpg",
         technologies: ["TypeScript"],
         githubUrl: "https://github.com/Yama9120/youtube-chat-popup",
+    },
+    {
+        id: 5,
+        title: "MADTOWN Streaming List",
+        description: "リアルタイムのMADTOWNの配信をまとめたサイト",
+        detailedDescription: [
+            "期間限定でStreamerやVtuberが大人数集まり、ゲーム内でロールプレイを行いながら配信を行うイベントの一つ、「MADTOWN」のリアルタイムの配信をまとめたサイトです。",
+            "百人以上の参加者がいるイベントで、全ての配信を追うことは大変ですが、このサイトを利用することで、リアルタイムで気になる配信にアクセスすることができます。",
+            "配信人数の推移をグラフで表示する機能もあり、イベントの盛り上がりを視覚的に感じることができるようになっています。",
+            "※期間限定で公開しているサービスのため、現在はアクセスできません。",
+        ].join('\n'),
+        imageUrl: "images/projects/madtown_top.jpg",
+        technologies: ["Next.js", "TypeScript", "Vercel"],
+    },
+    {
+        id: 6,
+        title: "V-Tunes♪",
+        description: "Vtuberの歌ってみた動画をまとめたサイト",
+        detailedDescription: [
+            "Vtuberの歌ってみた動画をまとめたサイトです。",
+            "歌を通して様々なVtuberの魅力を知ってもらうことを目的として作成しました。",
+            "アルバイトでの経験を活かして、Next.js、TypeScript、Shadcn UIを使用して作成しました。",
+            "データベースにはSupabaseを使用し、動画情報はYoutube Data API、RSSフィードを用いて取得しています。",
+        ].join('\n'),
+        imageUrl: "images/projects/vtunes_top.png",
+        technologies: ["Next.js", "TypeScript", "Shadcn UI", "Supabase", "Vercel"],
+        serviceUrl: "https://v-tunes.vercel.app/"
+    },
+    {
+        id: 7,
+        title: "ポートフォリオサイト",
+        description: "Next.js、TypeScript、MUIを使用して作成した現在表示されているポートフォリオサイト",
+        detailedDescription: [
+            "現在表示されているこのポートフォリオサイトです。",
+            "Figmaでデザインの大枠を決め、Next.js、TypeScript、MUIを使用して実装しました。",
+            "Githubでmainブランチにpushされた際に自動でデプロイを行うように設定しています。",
+            "また、このサイトでは、今までの開発の知識を活かし、効率的な開発を心がけております。具体的には、技術スタックやプロジェクトの詳細を表示するためのコンポーネントを作成し、再利用することで、効率的にコンテンツを追加できるようにしています。"
+        ].join('\n'),
+        imageUrl: "images/projects/portfolio_site.jpg",
+        technologies: ["Figma", "Next.js", "TypeScript", "Mui", "Vercel"],
+        serviceUrl: "https://my-portfolio-weld-delta-74.vercel.app/"
+    },
+    {
+        id: 8,
+        title: "ポスター・ノベルティ等",
+        description: "アルバイト先のノベルティやセミナーのポスター",
+        detailedDescription: [
+            "不定期でデザイン関連の業務を行っています。",
+            "主に使用しているツールはIllustrator、Photoshop、Clip Studio Paintです。ここでのスキルは、開発の際のデザインの部分にも活かされています。",
+            "ヒアリングと制作を繰り返し、理想の形を作りあげられるように努力しています。",
+        ].join('\n'),
+        imageUrl: "images/projects/tgif_items.jpg",
+        technologies: ["Illustrator", "Photoshop", "Clip Studio Paint", "Blender"],
+    },
+    {
+        id: 9,
+        title: "Tuning the backend Contest 2024 Autumn",
+        description: "バックエンドのチューニングコンテストにて優勝",
+        detailedDescription: [
+            "バックエンドのパフォーマンスチューニングを競うハッカソンに参加し、優勝しました。",
+            "このハッカソンでは、与えられたバックエンドシステムのボトルネックを特定・修正し、最も高いスコアを獲得することが求められました。",
+            "この時点ではあまり経験がなかったので、多言語でも通用するアルゴリズムの最適化を担当しました。",
+            "この経験を通じて、パフォーマンスチューニングの基本的な考え方やボトルネックの特定方法、実際のシステムでの適用方法を学ぶことができ、以降の開発ではパフォーマンスを意識したコードを書くようになりました。",
+        ].join('\n'),
+        technologies: ["Rust", "MySQL", "Docker", "NGINX", "Azure"],
+        githubUrl: "https://github.com/koukiito/app-foxtrot-HiroshimaUniv-Tuning-2409"
     },
 ];
