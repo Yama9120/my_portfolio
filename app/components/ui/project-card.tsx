@@ -153,13 +153,31 @@ export default function ProjectCard({ project }: ProjectCardProps) {
         }}
         onMouseEnter={handleMouseEnter}
       >
-        <CardMedia
-          component="img"
-          height="200"
-          image={project.imageUrl}
-          alt={project.title}
-          sx={{ borderBottom: borderColor !== 'rgba(255, 255, 255, 0)' ? `1px solid ${borderColor}` : 'none' }}
-        />
+        {project.imageUrl ? (
+          <CardMedia
+            component="img"
+            height="200"
+            image={project.imageUrl}
+            alt={project.title}
+            sx={{ borderBottom: borderColor !== 'rgba(255, 255, 255, 0)' ? `1px solid ${borderColor}` : 'none' }}
+          />
+        ) : (
+          <Box
+            sx={{
+              height: 200,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'center',
+              p: 2,
+              backgroundColor: '#e0e0e0',
+              borderBottom: borderColor !== 'rgba(255, 255, 255, 0)' ? `1px solid ${borderColor}` : 'none'
+            }}
+          >
+            <Typography variant="h6" sx={{ color: '#555' }}>
+              {project.title}
+            </Typography>
+          </Box>
+        )}
         <CardContent sx={{ flexGrow: 1, display: 'flex', flexDirection: 'column' }}>
           <Typography variant="h6" gutterBottom>
             {project.title}
