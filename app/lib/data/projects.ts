@@ -3,7 +3,7 @@ export type Project = {
     title: string;
     description: string;
     detailedDescription: string;
-    imageUrl: string;
+    imageUrl?: string;
     technologies: string[];
     githubUrl?: string;
     serviceUrl?: string;
