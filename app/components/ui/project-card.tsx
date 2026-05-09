@@ -54,22 +54,29 @@ export default function ProjectCard({ project }: ProjectCardProps) {
 
   // 全ての画像ソースを含む配列を作成する関数
   const getAllImages = () => {
-    return project.links?.length ? 
-      [project.imageUrl, ...project.links] : 
-      [project.imageUrl];
+    const baseImages = project.imageUrl ? [project.imageUrl] : [];
+    return project.links?.length ? [...baseImages, ...project.links] : baseImages;
   };
 
   // 前の画像を表示
   const handlePrevImage = () => {
     const images = getAllImages();
+    if (images.length === 0) {
+      return;
+    }
     setImageIndex((prev) => (prev > 0 ? prev - 1 : images.length - 1));
   };
 
   // 次の画像を表示
   const handleNextImage = () => {
     const images = getAllImages();
+    if (images.length === 0) {
+      return;
+    }
     setImageIndex((prev) => (prev < images.length - 1 ? prev + 1 : 0));
   };
+
+  const dialogImages = getAllImages();
 
   const currentColorIndex = hoverCount % borderColorCycle.length;
   const borderColor = borderColorCycle[currentColorIndex];
@@ -244,85 +251,105 @@ export default function ProjectCard({ project }: ProjectCardProps) {
               position: 'relative',
             }}
           >
-            <img 
-              src={getAllImages()[imageIndex]} 
-              alt={`${project.title} - イメージ ${imageIndex + 1}`}
-              style={{ 
-                width: '100%', 
-                height: '100%', 
-                objectFit: 'cover' 
-              }} 
-            />
-            
-            {/* 画像が複数ある場合のみ矢印を表示 */}
-            {getAllImages().length > 1 && (
+            {dialogImages.length > 0 ? (
               <>
-                {/* 左矢印 */}
-                <IconButton
-                  onClick={handlePrevImage}
-                  sx={{
-                    position: 'absolute',
-                    left: 8,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-                    '&:hover': {
-                      backgroundColor: 'rgba(255, 255, 255, 0.8)',
-                    },
-                    zIndex: 2,
-                  }}
-                >
-                  <ArrowBackIosNewIcon />
-                </IconButton>
-                
-                {/* 右矢印 */}
-                <IconButton
-                  onClick={handleNextImage}
-                  sx={{
-                    position: 'absolute',
-                    right: 8,
-                    top: '50%',
-                    transform: 'translateY(-50%)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.6)',
-                    '&:hover': {
-                      backgroundColor: 'rgba(255, 255, 255, 0.8)',
-                    },
-                    zIndex: 2,
-                  }}
-                >
-                  <ArrowForwardIosIcon />
-                </IconButton>
-                
-                {/* ページインジケータ */}
-                <Box
-                  sx={{
-                    position: 'absolute',
-                    bottom: 16,
-                    left: '50%',
-                    transform: 'translateX(-50%)',
-                    display: 'flex',
-                    gap: 1,
-                    zIndex: 2,
-                  }}
-                >
-                  {getAllImages().map((_, idx) => (
-                    <Box
-                      key={idx}
-                      onClick={() => setImageIndex(idx)}
+                <img 
+                  src={dialogImages[imageIndex]} 
+                  alt={`${project.title} - イメージ ${imageIndex + 1}`}
+                  style={{ 
+                    width: '100%', 
+                    height: '100%', 
+                    objectFit: 'cover' 
+                  }} 
+                />
+
+                {/* 画像が複数ある場合のみ矢印を表示 */}
+                {dialogImages.length > 1 && (
+                  <>
+                    {/* 左矢印 */}
+                    <IconButton
+                      onClick={handlePrevImage}
                       sx={{
-                        width: 8,
-                        height: 8,
-                        borderRadius: '50%',
-                        backgroundColor: idx === imageIndex 
-                          ? (dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main')
-                          : 'rgba(255, 255, 255, 0.5)',
-                        cursor: 'pointer',
-                        transition: 'all 0.3s ease',
+                        position: 'absolute',
+                        left: 8,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        backgroundColor: 'rgba(255, 255, 255, 0.6)',
+                        '&:hover': {
+                          backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                        },
+                        zIndex: 2,
                       }}
-                    />
-                  ))}
-                </Box>
+                    >
+                      <ArrowBackIosNewIcon />
+                    </IconButton>
+                    
+                    {/* 右矢印 */}
+                    <IconButton
+                      onClick={handleNextImage}
+                      sx={{
+                        position: 'absolute',
+                        right: 8,
+                        top: '50%',
+                        transform: 'translateY(-50%)',
+                        backgroundColor: 'rgba(255, 255, 255, 0.6)',
+                        '&:hover': {
+                          backgroundColor: 'rgba(255, 255, 255, 0.8)',
+                        },
+                        zIndex: 2,
+                      }}
+                    >
+                      <ArrowForwardIosIcon />
+                    </IconButton>
+                    
+                    {/* ページインジケータ */}
+                    <Box
+                      sx={{
+                        position: 'absolute',
+                        bottom: 16,
+                        left: '50%',
+                        transform: 'translateX(-50%)',
+                        display: 'flex',
+                        gap: 1,
+                        zIndex: 2,
+                      }}
+                    >
+                      {dialogImages.map((_, idx) => (
+                        <Box
+                          key={idx}
+                          onClick={() => setImageIndex(idx)}
+                          sx={{
+                            width: 8,
+                            height: 8,
+                            borderRadius: '50%',
+                            backgroundColor: idx === imageIndex 
+                              ? (dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main')
+                              : 'rgba(255, 255, 255, 0.5)',
+                            cursor: 'pointer',
+                            transition: 'all 0.3s ease',
+                          }}
+                        />
+                      ))}
+                    </Box>
+                  </>
+                )}
               </>
+            ) : (
+              <Box
+                sx={{
+                  width: '100%',
+                  height: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  p: 3,
+                  backgroundColor: '#e0e0e0'
+                }}
+              >
+                <Typography variant="h5" sx={{ color: '#555', textAlign: 'center' }}>
+                  {project.title}
+                </Typography>
+              </Box>
             )}
           </Box>
         </Box>
