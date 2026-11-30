@@ -130,6 +130,37 @@ export const projects: Project[] = [
         serviceUrl: "https://my-portfolio-weld-delta-74.vercel.app/"
     },
     {
+        id: 10,
+        category: "game",
+        title: "Just Leave Bed",
+        description: "Unreal Engine 5とC++で個人開発している、2Dミニゲーム兼3Dアクションゲーム",
+        detailedDescription: [
+            "Unreal Engine 5とC++で個人開発している2Dミニゲーム兼3Dアクションゲームです。現在も開発を続けています。",
+            "朝のあるある、をコンセプトに様々なギミックを攻略し、家・外・学校の3つのステージを進みます。",
+            "設計では、C++で仕組みとルールを作り、Blueprintで数値・見た目・配置を決める、という役割分担を意識しました。",
+            "・「プレイヤーが範囲に入ったら反応する」土台のクラスから、ドア・アイテム・チェックポイント・ギミックを派生させています。新しい場面は、既存の部品をレベルに置いて数値を変えるだけで作れます。",
+            "・結果（取れた・当たった・取り逃した）は、受け取り窓口を通してデリゲートで通知しています。エフェクトやミス処理を、送る側のコードを変えずに後から足せます。",
+            "・ステージはレベルストリーミングで非同期に読み込み、通過後に解放しています。",
+            "・段差でカメラとキャラクターが跳ねる問題は、1フレームの瞬間移動だけを打ち消して補間する処理を自作して解消しました。",
+            "キャラクターの見た目にはVRMモデルを使い、姿勢の転写にはプラグインのVRM4Uを利用しています。",
+            "ソースコードと設計の解説はGitHubで公開しています。開発中に得た知見はQiitaの記事にまとめています。",
+        ].join('\n'),
+        imageUrl: "images/projects/just_leave_bed.jpg",
+        technologies: ["Unreal Engine 5", "C++", "Blueprint", "VRM4U"],
+        githubUrl: "https://github.com/Yama9120/just-leave-bed-source",
+        videoUrl: "https://youtu.be/_3o70XOqAl8",
+        articles: [
+            {
+                title: "しゃがみに連動してカメラを滑らかに下げる",
+                url: "https://qiita.com/80ryu/items/27aa8c02e4e08dbcb97c",
+            },
+            {
+                title: "サンプルのFoot IKが坂道でカクつくことを防ぐ",
+                url: "https://qiita.com/80ryu/items/63de7f5e2acc13535ab6",
+            },
+        ],
+    },
+    {
         id: 8,
         category: "other",
         title: "ポスター・ノベルティ等",
