@@ -25,10 +25,9 @@ export const IMAGE_SIZES = {
 } as const;
 
 export const projectImages = [
-  '/images/projects/cafeteria_poster.jpg',
   '/images/projects/librarin_top.png',
   '/images/projects/tgif_items.jpg',
   '/images/projects/portfolio_site.jpg',
-  '/images/projects/chill_title.png',
+  '/images/projects/just_leave_bed.jpg',
   '/images/projects/youtube_chat.jpg',
 ];
