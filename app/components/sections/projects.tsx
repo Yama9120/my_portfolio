@@ -3,12 +3,21 @@
 import SectionContainer from '../ui/section-container';
 import { Box, Typography, Grid } from '@mui/material';
 import ProjectCard from '../ui/project-card';
-import { projects } from '@/app/lib/data/projects';
+import { projects, type ProjectCategory } from '@/app/lib/data/projects';
+
+const groups: { label: string; category: ProjectCategory }[] = [
+    { label: 'Service', category: 'service' },
+    { label: 'Game', category: 'game' },
+    { label: 'Other', category: 'other' },
+];
 
 export default function Projects() {
-    const splitIndex = Math.max(projects.length - 2, 0);
-    const mainProjects = projects.slice(0, splitIndex);
-    const otherProjects = projects.slice(splitIndex);
+    const visibleGroups = groups
+        .map((group) => ({
+            ...group,
+            items: projects.filter((project) => project.category === group.category),
+        }))
+        .filter((group) => group.items.length > 0);
 
     return (
         <SectionContainer
@@ -19,30 +28,20 @@ export default function Projects() {
             textcolor="white"
           >
               <Box sx={{ p: 4 }}>
-                  <Typography variant="h6" sx={{ mb: 2, fontWeight: 700 }}>
-                      Service
-                  </Typography>
-                  <Grid container spacing={3}>
-                      {mainProjects.map((project) => (
-                          <Grid item xs={12} sm={6} md={4} key={project.id}>
-                              <ProjectCard project={project} />
-                          </Grid>
-                      ))}
-                  </Grid>
-                  {otherProjects.length > 0 && (
-                      <>
-                          <Typography variant="h6" sx={{ mt: 6, mb: 2, fontWeight: 700 }}>
-                              Other
+                  {visibleGroups.map((group, index) => (
+                      <Box key={group.category} sx={{ mt: index === 0 ? 0 : 6 }}>
+                          <Typography variant="h6" sx={{ mb: 2, fontWeight: 700 }}>
+                              {group.label}
                           </Typography>
                           <Grid container spacing={3}>
-                              {otherProjects.map((project) => (
+                              {group.items.map((project) => (
                                   <Grid item xs={12} sm={6} md={4} key={project.id}>
                                       <ProjectCard project={project} />
                                   </Grid>
                               ))}
                           </Grid>
-                      </>
-                  )}
+                      </Box>
+                  ))}
               </Box>
         </SectionContainer>
     );

@@ -1,5 +1,13 @@
+export type ProjectCategory = 'service' | 'game' | 'other';
+
+export type ProjectArticle = {
+    title: string;
+    url: string;
+};
+
 export type Project = {
     id: number;
+    category: ProjectCategory;
     title: string;
     description: string;
     detailedDescription: string;
@@ -7,12 +15,15 @@ export type Project = {
     technologies: string[];
     githubUrl?: string;
     serviceUrl?: string;
-    links?: string[];
+    videoUrl?: string;
+    articles?: ProjectArticle[];
+    links?: string[]; // 詳細ダイアログのスライダーに追加で表示する画像
 };
 
 export const projects: Project[] = [
     {
         id: 1,
+        category: "service",
         title: "らいぶらりん",
         description: "複数APIを使用して作成した図書館蔵書検索サービス",
         detailedDescription: [
@@ -31,6 +42,7 @@ export const projects: Project[] = [
     },
     {
         id: 2,
+        category: "service",
         title: "食堂混雑状況可視化サービス",
         description: "大学の食堂のリアルタイム混雑状況をスマホで確認できるサービス",
         detailedDescription: [
@@ -45,6 +57,7 @@ export const projects: Project[] = [
     },
     {
         id: 3,
+        category: "service",
         title: "祭情報一括閲覧サービス",
         description: "大学祭など弊学の祭り情報を一括で閲覧できるサービス",
         detailedDescription: [
@@ -59,6 +72,7 @@ export const projects: Project[] = [
     },
     {
         id: 4,
+        category: "service",
         title: "Youtubeチャット拡張機能",
         description: "Youtubeのチャット欄を好みの位置に表示するChrome拡張機能",
         detailedDescription: [
@@ -73,6 +87,7 @@ export const projects: Project[] = [
     },
     {
         id: 5,
+        category: "service",
         title: "MADTOWN Streaming List",
         description: "リアルタイムのMADTOWNの配信をまとめたサイト",
         detailedDescription: [
@@ -86,6 +101,7 @@ export const projects: Project[] = [
     },
     {
         id: 6,
+        category: "service",
         title: "V-Tunes♪",
         description: "Vtuberの歌ってみた動画をまとめたサイト",
         detailedDescription: [
@@ -100,6 +116,7 @@ export const projects: Project[] = [
     },
     {
         id: 7,
+        category: "service",
         title: "ポートフォリオサイト",
         description: "Next.js、TypeScript、MUIを使用して作成した現在表示されているポートフォリオサイト",
         detailedDescription: [
@@ -114,6 +131,7 @@ export const projects: Project[] = [
     },
     {
         id: 8,
+        category: "other",
         title: "ポスター・ノベルティ等",
         description: "アルバイト先のノベルティやセミナーのポスター",
         detailedDescription: [
@@ -126,6 +144,7 @@ export const projects: Project[] = [
     },
     {
         id: 9,
+        category: "other",
         title: "Tuning the backend Contest 2024 Autumn",
         description: "バックエンドのチューニングコンテストにて優勝",
         detailedDescription: [
