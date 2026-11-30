@@ -20,6 +20,8 @@ import { useRipple } from './ripple-effect';
 import Link from 'next/link';
 import LaunchIcon from '@mui/icons-material/Launch';
 import GitHubIcon from '@mui/icons-material/GitHub';
+import PlayCircleOutlineIcon from '@mui/icons-material/PlayCircleOutline';
+import ArticleOutlinedIcon from '@mui/icons-material/ArticleOutlined';
 import ArrowBackIosNewIcon from '@mui/icons-material/ArrowBackIosNew';
 import ArrowForwardIosIcon from '@mui/icons-material/ArrowForwardIos';
 import { IconButton } from '@mui/material';
@@ -409,6 +411,49 @@ export default function ProjectCard({ project }: ProjectCardProps) {
                 </Button>
               </Link>
             )}
+
+            {project.videoUrl && (
+              <Link
+                href={project.videoUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'none' }}
+              >
+                <Button
+                  variant="outlined"
+                  startIcon={<PlayCircleOutlineIcon />}
+                  sx={{
+                    textTransform: 'none',
+                    borderColor: dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main',
+                    color: dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main',
+                  }}
+                >
+                  プレイ動画
+                </Button>
+              </Link>
+            )}
+
+            {project.articles?.map((article) => (
+              <Link
+                href={article.url}
+                key={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                style={{ textDecoration: 'none' }}
+              >
+                <Button
+                  variant="outlined"
+                  startIcon={<ArticleOutlinedIcon />}
+                  sx={{
+                    textTransform: 'none',
+                    borderColor: dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main',
+                    color: dialogBorderColor !== 'rgba(255, 255, 255, 0)' ? dialogBorderColor : 'primary.main',
+                  }}
+                >
+                  {article.title}
+                </Button>
+              </Link>
+            ))}
           </Box>
 
           {/* プロジェクト詳細情報 */}

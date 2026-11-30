@@ -65,6 +65,14 @@ export const skills: Skill[] = [
         description: "プログラミングに慣れていない人でも使いやすいBlueprintを用いて、簡単なVRゲームを作成。",
     },
     {
+        id: 19,
+        name: "C++ (Unreal Engine)",
+        icon: "/images/skills/cpp-logo.svg",
+        category: "ゲームエンジン",
+        level: 2,
+        description: "個人開発の3Dアクションゲーム「Just Leave Bed」で使用。基底クラスやデリゲートを用いた拡張しやすい設計を意識し、開発しながら勉強中。",
+    },
+    {
         id: 8,
         name: "Figma",
         icon: "/images/skills/Figma Icon (Full-color).png",
