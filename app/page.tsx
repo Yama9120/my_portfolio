@@ -59,30 +59,28 @@ export default function Page() {
       <section className="on-band mt-14 overflow-x-clip bg-band text-white">
         <div className="mx-auto max-w-[1240px] md:px-8 md:pb-16 md:pt-20">
           {/*
-            スマホ：写真を画面いっぱいに敷き、その左下に見出しを重ねる（最初の1画面）。
+            スマホ：写真・見出し・説明文・ボタンを最初の1画面に収める。写真は残った高さいっぱいに広げる。
             PC：左に見出し、右に写真を並べる。
           */}
-          <div className="relative max-md:flex max-md:h-[calc(100svh-3.5rem)] max-md:min-h-[480px] max-md:items-end md:grid md:grid-cols-12 md:items-center md:gap-x-10">
-            <div className="max-md:absolute max-md:inset-0 md:relative md:col-span-4 md:col-start-9 md:row-start-1 md:animate-fade-up md:[animation-delay:200ms]">
-              {/* PCでは写真の後ろに、右下へずらした青い板を敷く */}
-              <span aria-hidden className="absolute inset-0 translate-x-5 translate-y-5 animate-plate rounded-xl bg-main max-md:hidden" />
-              <div className="relative h-full overflow-hidden bg-ink md:aspect-[4/5] md:rounded-xl">
+          <div className="max-md:flex max-md:min-h-[calc(100svh-3.5rem)] max-md:flex-col max-md:gap-7 max-md:px-5 max-md:pb-8 max-md:pt-6 md:grid md:grid-cols-12 md:items-center md:gap-x-10">
+            <div className="relative animate-fade-up [animation-delay:200ms] max-md:mr-3 max-md:min-h-[180px] max-md:flex-1 md:col-span-4 md:col-start-9 md:row-start-1">
+              {/* 写真の後ろに、右下へずらした青い板を敷く */}
+              <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 animate-plate rounded-xl bg-main md:translate-x-5 md:translate-y-5" />
+              <div className="overflow-hidden rounded-xl bg-ink max-md:absolute max-md:inset-0 md:relative md:aspect-[4/5]">
                 <Image
                   src="/images/about/my_image.jpg"
                   alt="プロフィール写真"
                   fill
                   sizes="(min-width: 768px) 33vw, 100vw"
                   priority
-                  className="object-cover max-md:object-[50%_30%]"
+                  className="object-cover max-md:object-[50%_35%]"
                 />
               </div>
-              {/* スマホでは文字が読めるよう、下側を濃紺でぼかす */}
-              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-band from-10% via-band/70 via-35% to-transparent to-65% md:hidden" />
             </div>
 
-            <div className="relative max-md:px-5 max-md:pb-8 md:col-span-7 md:row-start-1">
+            <div className="md:col-span-7 md:row-start-1">
               {myName && <p className="text-sm font-bold">{myName} のポートフォリオ</p>}
-              <h1 className="mt-3 font-display text-[1.625rem] font-black leading-[1.45] sm:text-[2.25rem] lg:text-[2.75rem]">
+              <h1 className="mt-2 font-display text-[1.625rem] font-black leading-[1.45] sm:text-[2.25rem] lg:text-[2.75rem]">
                 <span className="block overflow-hidden">
                   <span className="block animate-rise">Game / Web / Design</span>
                 </span>
@@ -90,7 +88,7 @@ export default function Page() {
                   <span className="block animate-rise [animation-delay:120ms]">分野をまたいでつくる</span>
                 </span>
               </h1>
-              <p className="mt-5 max-w-[30em] animate-fade-up leading-loose text-white/90 [animation-delay:300ms] max-md:hidden">
+              <p className="mt-3 max-w-[30em] animate-fade-up text-[15px] leading-relaxed text-white/90 [animation-delay:300ms] md:mt-5 md:text-base md:leading-loose">
                 {heroLead}
               </p>
               <div className="mt-5 flex animate-fade-up flex-wrap gap-3 [animation-delay:400ms] md:mt-7">
@@ -112,7 +110,6 @@ export default function Page() {
 
           {/* 3つの分野。スマホでは次の1画面をまるごと使う */}
           <div className="max-md:flex max-md:min-h-[calc(100svh-3.5rem)] max-md:flex-col max-md:justify-center max-md:px-5 max-md:py-12 md:mt-16">
-            <p className="mb-8 leading-loose text-white/90 md:hidden">{heroLead}</p>
             <ul className="grid gap-x-10 md:grid-cols-3">
               {fields.map((field, index) => (
                 <li
