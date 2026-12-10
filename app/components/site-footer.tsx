@@ -25,7 +25,7 @@ type Contact = { label: string; href: string; icon?: keyof typeof icons; text?: 
 
 const contacts = [
   github && { label: 'GitHub', href: github, icon: 'github' },
-  { label: 'Qiita', href: 'https://qiita.com/80ryu', text: 'Q' },
+  { label: 'Qiita', href: 'https://qiita.com/80ryu', text: 'Qiita' },
   linkedin && { label: 'LinkedIn', href: linkedin, icon: 'linkedin' },
   email && { label: 'Email', href: `mailto:${email}`, icon: 'email' },
 ].filter(Boolean) as Contact[];
@@ -57,14 +57,14 @@ export default function SiteFooter() {
                       rel="noopener noreferrer"
                       aria-label={contact.label}
                       title={contact.label}
-                      className="flex size-12 items-center justify-center rounded-md border border-white/30 transition-colors hover:border-sun hover:bg-sun hover:text-on-sun"
+                      className={`flex h-12 items-center justify-center rounded-md border border-white/30 transition-colors hover:border-sun hover:bg-sun hover:text-on-sun ${icon ? 'w-12' : 'px-4'}`}
                     >
                       {icon ? (
                         <svg viewBox={icon.viewBox} aria-hidden className="size-6 fill-current">
                           <path d={icon.path} />
                         </svg>
                       ) : (
-                        <span aria-hidden className="font-display text-xl font-black">
+                        <span aria-hidden className="font-display text-sm font-bold">
                           {contact.text}
                         </span>
                       )}
@@ -93,13 +93,6 @@ export default function SiteFooter() {
             <div className="mt-4 space-y-2 text-[15px] text-white/85">
               {myName && <p>{myName}</p>}
               <p>Game / Web / Design</p>
-              {email && (
-                <p>
-                  <a href={`mailto:${email}`} className="break-all underline-offset-4 hover:text-sun hover:underline">
-                    {email}
-                  </a>
-                </p>
-              )}
             </div>
           </div>
         </div>
