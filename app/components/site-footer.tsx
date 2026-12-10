@@ -1,5 +1,4 @@
 import Link from 'next/link';
-import { workFilters } from '@/app/lib/labels';
 
 const github = process.env.NEXT_PUBLIC_MY_GITHUB ?? 'https://github.com/Yama9120';
 const linkedin = process.env.NEXT_PUBLIC_MY_LINKEDIN;
@@ -30,6 +29,13 @@ const pageLinks = [
   { label: 'About', href: '/#about' },
   { label: 'Works', href: '/#works' },
   { label: 'Skills', href: '/#skills' },
+];
+
+// Info の「Game / Web / Design」。Design は作品が1件なので、その詳細ページへ直接飛ばす
+const infoLinks = [
+  { label: 'Game', href: '/works/game' },
+  { label: 'Web', href: '/works/web' },
+  { label: 'Design', href: '/projects/design-works' },
 ];
 
 const headingClass = 'font-display text-lg font-black';
@@ -88,16 +94,14 @@ export default function SiteFooter() {
             <div className="mt-4 space-y-2 text-[15px] text-white/85">
               {myName && <p>{myName}</p>}
               <p>
-                {workFilters
-                  .filter((filter) => filter.category && filter.category !== 'other')
-                  .map((filter, index) => (
-                    <span key={filter.href}>
-                      {index > 0 && ' / '}
-                      <Link href={filter.href} className="underline underline-offset-4 hover:text-sun">
-                        {filter.label}
-                      </Link>
-                    </span>
-                  ))}
+                {infoLinks.map((link, index) => (
+                  <span key={link.href}>
+                    {index > 0 && ' / '}
+                    <Link href={link.href} className="underline underline-offset-4 hover:text-sun">
+                      {link.label}
+                    </Link>
+                  </span>
+                ))}
               </p>
             </div>
           </div>

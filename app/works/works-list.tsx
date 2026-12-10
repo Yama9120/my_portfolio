@@ -1,11 +1,12 @@
 import Link from 'next/link';
 import WorkIndex from '@/app/components/work-index';
-import { projects, type ProjectCategory } from '@/app/lib/data/projects';
+import { projects } from '@/app/lib/data/projects';
 import { workFilters } from '@/app/lib/labels';
 
-/** 作品一覧ページの中身。category を渡すとその種類だけに絞る。 */
-export default function WorksList({ category }: { category?: ProjectCategory }) {
-  const items = category ? projects.filter((project) => project.category === category) : projects;
+/** 作品一覧ページの中身。slug（game / web / other）を渡すとその種類だけに絞る。 */
+export default function WorksList({ slug }: { slug?: string }) {
+  const categories = workFilters.find((filter) => filter.slug === slug)?.categories;
+  const items = categories ? projects.filter((project) => categories.includes(project.category)) : projects;
   // 注目作品を先に、その中ではゲームを先頭に並べる
   const rank = (project: (typeof projects)[number]) => (project.featured ? (project.category === 'game' ? 0 : 1) : 2);
   const sorted = [...items].sort((a, b) => rank(a) - rank(b));
@@ -16,7 +17,7 @@ export default function WorksList({ category }: { category?: ProjectCategory }) 
 
       <nav aria-label="作品の種類" className="mt-6 flex flex-wrap gap-2">
         {workFilters.map((filter) => {
-          const active = filter.category === category;
+          const active = filter.slug === slug;
           return (
             <Link
               key={filter.href}

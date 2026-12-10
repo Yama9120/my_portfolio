@@ -22,6 +22,6 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 export default async function WorksCategoryPage({ params }: PageProps) {
   const { category } = await params;
   const filter = workFilters.find((entry) => entry.slug === category);
-  if (!filter?.category) notFound();
-  return <WorksList category={filter.category} />;
+  if (!filter) notFound();
+  return <WorksList slug={filter.slug} />;
 }
