@@ -31,11 +31,11 @@ const pageLinks = [
   { label: 'Skills', href: '/#skills' },
 ];
 
-// Info の「Game / Web / Design」。Design は作品が1件なので、その詳細ページへ直接飛ばす
+// Info の「Game / Web / Design」。Design は一覧ページでは Other にまとめている
 const infoLinks = [
   { label: 'Game', href: '/works/game' },
   { label: 'Web', href: '/works/web' },
-  { label: 'Design', href: '/projects/design-works' },
+  { label: 'Design', href: '/works/other' },
 ];
 
 const headingClass = 'font-display text-lg font-black';
