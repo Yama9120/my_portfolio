@@ -10,9 +10,7 @@ type FeaturedWorkProps = {
 
 /** トップで大きく見せる作品。size="large" は画像と説明を横に並べ、"medium" は2カラムの片側に収める。 */
 export default function FeaturedWork({ project, size }: FeaturedWorkProps) {
-  const all = getProjectImages(project);
-  // トップの画面で1枚目を使っているので、ここでは2枚目から見せる
-  const images = all.length > 1 ? [...all.slice(1), all[0]] : all;
+  const images = getProjectImages(project);
   const large = size === 'large';
 
   return (
