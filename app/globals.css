@@ -1,0 +1,164 @@
+@import "tailwindcss";
+
+/*
+ * 配色は、紺（band / ink）を土台に、青（main）と黄（sun）の2色を差す。
+ *   paper   … ページの背景        surface … 背景より一段明るい面
+ *   ink     … 文字                main    … リンク・ボタン・ラベルの青
+ *   band    … トップと Contact の濃紺の帯
+ *   sun     … 差し色の黄色。on-sun はその上に載せる文字色
+ * ダークモードにするときは <html data-theme="dark"> を付ける（下の上書きが効く）。
+ */
+@theme {
+  --color-paper: #f2f5fb;
+  --color-surface: #ffffff;
+  --color-ink: #141d42;
+  --color-main: #2148d8;
+  --color-band: #0b1029;
+  --color-sun: #ffc83a;
+  --color-on-sun: #141d42;
+
+  --font-sans: var(--font-zen), "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
+  --font-display: var(--font-archivo), var(--font-zen), "Hiragino Kaku Gothic ProN", sans-serif;
+
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+
+  /* トップを開いたときの動き */
+  --animate-rise: rise 0.9s var(--ease-out-expo) both;
+  --animate-fade-up: fade-up 0.9s var(--ease-out-expo) both;
+  --animate-plate: plate 0.9s var(--ease-out-expo) 0.5s both;
+  --animate-ripple: ripple 0.7s ease-out forwards;
+
+  @keyframes rise {
+    from {
+      transform: translateY(110%);
+    }
+  }
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+  }
+  @keyframes plate {
+    from {
+      translate: 0 0;
+    }
+  }
+
+  @keyframes ripple {
+    from {
+      transform: translate(-50%, -50%) scale(0);
+      opacity: 0.8;
+    }
+    to {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 0;
+    }
+  }
+}
+
+[data-theme="dark"] {
+  --color-paper: #0e1430;
+  --color-surface: #19214d;
+  --color-ink: #edf1ff;
+  --color-main: #93a9ff;
+  --color-band: #060a1c;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  line-break: strict;
+}
+
+::selection {
+  background: var(--color-sun);
+  color: var(--color-on-sun);
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 3px;
+}
+/* 濃紺の帯の上では白い枠にする */
+.on-band :focus-visible {
+  outline-color: #fff;
+}
+
+/* 見出しの英数字（Archivo）を少し幅広にする。日本語の字形には影響しない */
+.font-display {
+  font-stretch: 112%;
+}
+
+/* 日本語の見出しを文節で折り返す（対応ブラウザのみ） */
+.jp-heading {
+  word-break: auto-phrase;
+  text-wrap: balance;
+}
+
+/*
+ * スクロールで現れる要素。app/components/reveal-observer.tsx が data-visible を付ける。
+ *   data-reveal        … 下から少し浮き上がる
+ *   data-reveal="wipe" … 左から右へ幕が開くように現れる（画像用）
+ */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.8s var(--ease-out-expo),
+    transform 0.8s var(--ease-out-expo);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+[data-reveal="wipe"] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 100% 0 0);
+  transition: clip-path 1.1s var(--ease-out-expo);
+}
+[data-reveal][data-visible] {
+  opacity: 1;
+  transform: none;
+  clip-path: inset(0 0 0 0);
+}
+
+/* クリック位置に広がる波紋（旧サイトの波紋エフェクトの名残）。青と黄の二重の輪 */
+.click-ripple {
+  position: fixed;
+  z-index: 100;
+  width: 120px;
+  height: 120px;
+  border: 2px solid var(--color-main);
+  box-shadow: 0 0 0 2px var(--color-sun);
+  border-radius: 50%;
+  pointer-events: none;
+  animation: var(--animate-ripple);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+  [data-reveal] {
+    opacity: 1;
+    transform: none;
+    clip-path: none;
+  }
+  .click-ripple {
+    display: none;
+  }
+}
