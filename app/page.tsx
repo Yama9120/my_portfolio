@@ -9,6 +9,10 @@ import { skills, type Skill } from './lib/data/skills';
 const myName = process.env.NEXT_PUBLIC_MY_NAME;
 const univName = process.env.NEXT_PUBLIC_UNIV_NAME;
 
+// トップの説明文
+const heroLead =
+  '個人でのゲーム開発、チームでの Web サービス開発、デザインの仕事に取り組んできました。職種や分野の間をつなげるエンジニアを目指しています。';
+
 // トップに並べる3つの分野。それぞれ代表作の詳細ページへのリンクになる
 const fields = [
   { title: 'ゲーム開発', body: 'Unreal Engine 5 と C++ で、個人でゲームを開発しています。', slug: 'just-leave-bed' },
@@ -53,11 +57,32 @@ export default function Page() {
     <main>
       {/* ---------- トップ ---------- */}
       <section className="on-band mt-14 overflow-x-clip bg-band text-white">
-        <div className="mx-auto max-w-[1240px] px-5 pb-12 pt-12 md:px-8 md:pb-16 md:pt-20">
-          <div className="grid items-center gap-x-10 gap-y-10 md:grid-cols-12">
-            <div className="md:col-span-7">
+        <div className="mx-auto max-w-[1240px] md:px-8 md:pb-16 md:pt-20">
+          {/*
+            スマホ：写真を画面いっぱいに敷き、その左下に見出しを重ねる（最初の1画面）。
+            PC：左に見出し、右に写真を並べる。
+          */}
+          <div className="relative max-md:flex max-md:h-[calc(100svh-3.5rem)] max-md:min-h-[480px] max-md:items-end md:grid md:grid-cols-12 md:items-center md:gap-x-10">
+            <div className="max-md:absolute max-md:inset-0 md:relative md:col-span-4 md:col-start-9 md:row-start-1 md:animate-fade-up md:[animation-delay:200ms]">
+              {/* PCでは写真の後ろに、右下へずらした青い板を敷く */}
+              <span aria-hidden className="absolute inset-0 translate-x-5 translate-y-5 animate-plate rounded-xl bg-main max-md:hidden" />
+              <div className="relative h-full overflow-hidden bg-ink md:aspect-[4/5] md:rounded-xl">
+                <Image
+                  src="/images/about/my_image.jpg"
+                  alt="プロフィール写真"
+                  fill
+                  sizes="(min-width: 768px) 33vw, 100vw"
+                  priority
+                  className="object-cover max-md:object-[50%_30%]"
+                />
+              </div>
+              {/* スマホでは文字が読めるよう、下側を濃紺でぼかす */}
+              <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-band from-10% via-band/70 via-35% to-transparent to-65% md:hidden" />
+            </div>
+
+            <div className="relative max-md:px-5 max-md:pb-8 md:col-span-7 md:row-start-1">
               {myName && <p className="text-sm font-bold">{myName} のポートフォリオ</p>}
-              <h1 className="mt-3 font-display text-[1.5rem] font-black leading-[1.45] sm:text-[2.25rem] lg:text-[2.75rem]">
+              <h1 className="mt-3 font-display text-[1.625rem] font-black leading-[1.45] sm:text-[2.25rem] lg:text-[2.75rem]">
                 <span className="block overflow-hidden">
                   <span className="block animate-rise">Game / Web / Design</span>
                 </span>
@@ -65,10 +90,10 @@ export default function Page() {
                   <span className="block animate-rise [animation-delay:120ms]">分野をまたいでつくる</span>
                 </span>
               </h1>
-              <p className="mt-5 max-w-[30em] animate-fade-up leading-loose text-white/90 [animation-delay:300ms]">
-                個人でのゲーム開発、チームでの Web サービス開発、デザインの仕事に取り組んできました。職種や分野の間をつなげるエンジニアを目指しています。
+              <p className="mt-5 max-w-[30em] animate-fade-up leading-loose text-white/90 [animation-delay:300ms] max-md:hidden">
+                {heroLead}
               </p>
-              <div className="mt-7 flex animate-fade-up flex-wrap gap-3 [animation-delay:400ms]">
+              <div className="mt-5 flex animate-fade-up flex-wrap gap-3 [animation-delay:400ms] md:mt-7">
                 <Link
                   href="/#works"
                   className="rounded-md border-2 border-sun bg-sun px-6 py-3 text-sm font-bold text-on-sun transition-colors hover:border-white hover:bg-white"
@@ -83,39 +108,28 @@ export default function Page() {
                 </Link>
               </div>
             </div>
-
-            <div className="relative w-56 animate-fade-up [animation-delay:200ms] md:col-span-4 md:col-start-9 md:w-auto">
-              {/* 写真の後ろに、右下へずらした青い板を敷く */}
-              <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 animate-plate rounded-xl bg-main md:translate-x-5 md:translate-y-5" />
-              <div className="relative aspect-[4/5] overflow-hidden rounded-xl bg-ink">
-                <Image
-                  src="/images/about/my_image.jpg"
-                  alt="プロフィール写真"
-                  fill
-                  sizes="(min-width: 768px) 33vw, 224px"
-                  priority
-                  className="object-cover"
-                />
-              </div>
-            </div>
           </div>
 
-          <ul className="mt-12 grid gap-x-10 md:mt-16 md:grid-cols-3">
-            {fields.map((field, index) => (
-              <li
-                key={field.slug}
-                className="animate-fade-up border-t border-white/25"
-                style={{ animationDelay: `${600 + index * 100}ms` }}
-              >
-                <Link href={`/projects/${field.slug}`} className="group block py-5">
-                  <span className="block font-display text-lg font-black underline-offset-4 group-hover:text-sun group-hover:underline">
-                    {field.title}
-                  </span>
-                  <span className="mt-1.5 block text-sm leading-relaxed text-white/85">{field.body}</span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {/* 3つの分野。スマホでは次の1画面をまるごと使う */}
+          <div className="max-md:flex max-md:min-h-[calc(100svh-3.5rem)] max-md:flex-col max-md:justify-center max-md:px-5 max-md:py-12 md:mt-16">
+            <p className="mb-8 leading-loose text-white/90 md:hidden">{heroLead}</p>
+            <ul className="grid gap-x-10 md:grid-cols-3">
+              {fields.map((field, index) => (
+                <li
+                  key={field.slug}
+                  className="animate-fade-up border-t border-white/25"
+                  style={{ animationDelay: `${600 + index * 100}ms` }}
+                >
+                  <Link href={`/projects/${field.slug}`} className="group block py-5 max-md:py-6">
+                    <span className="block font-display text-lg font-black underline-offset-4 group-hover:text-sun group-hover:underline max-md:text-xl">
+                      {field.title}
+                    </span>
+                    <span className="mt-1.5 block text-sm leading-relaxed text-white/85 max-md:text-[15px]">{field.body}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
