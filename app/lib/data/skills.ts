@@ -38,7 +38,7 @@ export const skills: Skill[] = [
         icon: "/images/skills/Go-Logo_Black.svg",
         category: "バックエンド",
         level: 2,
-        description: "混雑状況可視化サービスで、新機能追加時のAPIエンドポイントの実装しながら勉強中。designを用いたAPI設計を行っています。",
+        description: "混雑状況可視化サービスで、新機能追加時のAPIエンドポイントを実装しながら勉強中。designを用いたAPI設計を行っています。",
     },
     {
         id: 5,
@@ -62,7 +62,7 @@ export const skills: Skill[] = [
         icon: "/images/skills/UE-Icon-2023-Black.svg",
         category: "ゲームエンジン",
         level: 3,
-        description: "プログラミングに慣れていない人でも使いやすいBlueprintを用いて、簡単なVRゲームを作成。",
+        description: "Blueprintで簡単なVRゲームを制作。現在は「Just Leave Bed」で、仕組みをC++、調整をBlueprintと分けて開発しています。",
     },
     {
         id: 19,
@@ -70,7 +70,7 @@ export const skills: Skill[] = [
         icon: "/images/skills/cpp-logo.svg",
         category: "ゲームエンジン",
         level: 2,
-        description: "個人開発の3Dアクションゲーム「Just Leave Bed」で使用。基底クラスやデリゲートを用いた拡張しやすい設計を意識し、開発しながら勉強中。",
+        description: "個人開発のゲーム「Just Leave Bed」で使用。Foot IKやカメラなど、キャラクター挙動の手触りを原因から調べて直しながら勉強中。",
     },
     {
         id: 8,
@@ -78,7 +78,7 @@ export const skills: Skill[] = [
         icon: "/images/skills/Figma Icon (Full-color).png",
         category: "デザイン",
         level: 3,
-        description: "様々なweb開発のプロトタイプ作成で使用。独学で学んだデザインスキルを活かし、UI/UXデザインを行っています。",
+        description: "様々なWeb開発のプロトタイプ作成で使用。独学で学んだデザインスキルを活かし、UI/UXデザインを行っています。",
     },
     {
         id: 9,
@@ -102,7 +102,7 @@ export const skills: Skill[] = [
         icon: "/images/skills/clipstudio.png",
         category: "デザイン",
         level: 4,
-        description: "趣味でイラストを描く際に使用。その時の知識を活かし、webサービスのデザインにも利用しています。",
+        description: "趣味でイラストを描く際に使用。その時の知識を活かし、Webサービスのデザインにも利用しています。",
     },
     {
         id: 12,

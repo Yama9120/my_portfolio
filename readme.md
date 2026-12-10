@@ -1,12 +1,12 @@
 # My Portfolio
 
 ## 概要
-Next.js + TypeScript + Material UIを使用したポートフォリオサイトです。
+Next.js + TypeScript + Tailwind CSSを使用したポートフォリオサイトです。
 
 ## 技術スタック
 - Next.js (App Router)
 - TypeScript
-- Material UI
+- Tailwind CSS
 - Vercel
 
 ## 環境構築
@@ -37,14 +37,11 @@ npm run dev
 ```
 my_portfolio/
 ├── app/                  # Appディレクトリ
-│   ├── components/       # コンポーネントを格納するディレクトリ
-│   │   ├── layout/       # ヘッダー・フッターなどの共通レイアウト
-│   │   ├── providers/    # MUIテーマなどのプロバイダー設定
-│   │   ├── sections/     # ページの各セクション（プロジェクト、スキルなど）
-│   │   └── ui/           # 汎用的なUIコンポーネント（ボタン、カードなど）
+│   ├── components/       # ヘッダー・フッター・作品一覧などのコンポーネント
 │   ├── lib/              # ユーティリティ関数や共通ロジック
 │   │   └── data/         # プロジェクトやスキルの情報を管理
-│   ├── theme/            # MUIのテーマカスタマイズ設定
+│   ├── projects/[slug]/  # 作品ごとの詳細ページ
+│   ├── globals.css       # Tailwind CSSの読み込みと配色・フォントの定義
 │   ├── layout.tsx        # アプリ全体の共通レイアウト定義
 │   └── page.tsx          # トップページのメインコンポーネント
 └── public/               # 静的ファイル用ディレクトリ
@@ -55,7 +52,7 @@ my_portfolio/
 ## 主な機能
 
 ### プロジェクト表示
-- プロジェクトカードをクリックで詳細表示
+- 作品をクリックで詳細ページを表示
 - 使用技術のタグ表示
 - GitHub・デモリンク
 
