@@ -59,14 +59,14 @@ export default function Page() {
       <section className="on-band mt-14 overflow-x-clip bg-band text-white">
         <div className="mx-auto max-w-[1240px] md:px-8 md:pb-16 md:pt-20">
           {/*
-            スマホ：写真・見出し・説明文・ボタンを最初の1画面に収める。写真は残った高さいっぱいに広げる。
+            スマホ：写真・見出し・説明文・ボタンを縦に並べる。画面の高さには合わせず、余白は固定にしている。
             PC：左に見出し、右に写真を並べる。
           */}
-          <div className="max-md:flex max-md:min-h-[calc(100svh-3.5rem)] max-md:flex-col max-md:gap-7 max-md:px-5 max-md:pb-8 max-md:pt-6 md:grid md:grid-cols-12 md:items-center md:gap-x-10">
-            <div className="relative animate-fade-up [animation-delay:200ms] max-md:mr-3 max-md:min-h-[180px] max-md:flex-1 md:col-span-4 md:col-start-9 md:row-start-1">
+          <div className="max-md:flex max-md:flex-col max-md:gap-7 max-md:px-5 max-md:pb-10 max-md:pt-6 md:grid md:grid-cols-12 md:items-center md:gap-x-10">
+            <div className="relative animate-fade-up [animation-delay:200ms] max-md:mr-3 md:col-span-4 md:col-start-9 md:row-start-1">
               {/* 写真の後ろに、右下へずらした青い板を敷く */}
               <span aria-hidden className="absolute inset-0 translate-x-3 translate-y-3 animate-plate rounded-xl bg-main md:translate-x-5 md:translate-y-5" />
-              <div className="overflow-hidden rounded-xl bg-ink max-md:absolute max-md:inset-0 md:relative md:aspect-[4/5]">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-ink md:aspect-[4/5]">
                 <Image
                   src="/images/about/my_image.jpg"
                   alt="プロフィール写真"
@@ -108,8 +108,8 @@ export default function Page() {
             </div>
           </div>
 
-          {/* 3つの分野。スマホでは次の1画面をまるごと使う */}
-          <div className="max-md:flex max-md:min-h-[calc(100svh-3.5rem)] max-md:flex-col max-md:justify-center max-md:px-5 max-md:py-12 md:mt-16">
+          {/* 3つの分野 */}
+          <div className="max-md:px-5 max-md:pb-12 md:mt-16">
             <ul className="grid gap-x-10 md:grid-cols-3">
               {fields.map((field, index) => (
                 <li
