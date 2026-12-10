@@ -7,7 +7,6 @@ import { projects } from './lib/data/projects';
 import { skills, type Skill } from './lib/data/skills';
 
 const myName = process.env.NEXT_PUBLIC_MY_NAME;
-const univName = process.env.NEXT_PUBLIC_UNIV_NAME;
 
 // トップの説明文
 const heroLead =
@@ -138,12 +137,6 @@ export default function Page() {
             <p className="jp-heading font-display text-2xl font-black leading-[1.6] md:text-[2rem] md:leading-[1.6]">
               自分たちが作ったもので誰かの心を動かす体験をつくりたい
             </p>
-            {(myName || univName) && (
-              <p className="mt-6 text-sm leading-relaxed text-ink/70">
-                {myName && <span className="block text-base font-bold text-ink">{myName}</span>}
-                {univName}
-              </p>
-            )}
           </div>
           <div className="md:col-span-7" data-reveal style={{ '--reveal-delay': '120ms' } as React.CSSProperties}>
             <div className="max-w-[40em] space-y-5 leading-loose text-ink/85">
