@@ -183,6 +183,14 @@ export default function Page() {
         <div className="mt-16 md:mt-24">
           <h3 className="mb-2 font-display text-xl font-black md:text-2xl">Others</h3>
           <WorkIndex projects={others} />
+          <p className="mt-8">
+            <Link
+              href="/works"
+              className="inline-block rounded-md border-2 border-ink px-5 py-2.5 text-sm font-bold transition-colors hover:bg-ink hover:text-paper"
+            >
+              種類で絞り込んで見る
+            </Link>
+          </p>
         </div>
       </section>
 

@@ -1,11 +1,12 @@
 import type { Project, ProjectCategory } from '@/app/lib/data/projects';
 import { categoryLabels, teamLabels } from '@/app/lib/labels';
 
-// 種類ごとの色。ゲーム = 黄、Webサービス = 青、その他 = 文字色
+// 種類ごとの色。ゲーム = 黄、Webサービス = 青、デザイン = 文字色、その他 = 薄いグレー
 const categoryStyles: Record<ProjectCategory, string> = {
   game: 'bg-sun text-on-sun',
   service: 'bg-main text-paper',
-  other: 'bg-ink text-paper',
+  design: 'bg-ink text-paper',
+  other: 'bg-ink/15 text-ink',
 };
 
 const pill = 'rounded px-2.5 py-0.5 text-xs font-bold leading-relaxed';

@@ -1,4 +1,4 @@
-export type ProjectCategory = 'service' | 'game' | 'other';
+export type ProjectCategory = 'service' | 'game' | 'design' | 'other';
 
 export type ProjectTeam = 'solo' | 'team';
 
@@ -210,7 +210,7 @@ export const projects: Project[] = [
     {
         id: 8,
         slug: "design-works",
-        category: "other",
+        category: "design",
         title: "ポスター・ノベルティ等",
         description: "アルバイト先のノベルティやセミナーのポスター",
         detailedDescription: [
